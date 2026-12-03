@@ -1,0 +1,110 @@
+:root {
+  color: #16324f;
+  background: #f4f7fb;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 32rem;
+  margin: 12vh auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 12px 40px rgb(22 50 79 / 8%);
+}
+
+main.chart {
+  max-width: 46rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #3d7ea6;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0.4rem 0 0.8rem;
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0.2rem 0 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3d7ea6;
+}
+
+p {
+  margin: 0 0 1.25rem;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.2rem;
+  background: #1f6f98;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+button.secondary {
+  background: #e7eef5;
+  color: #16324f;
+}
+
+.error {
+  color: #9e2d2d;
+}
+
+dl {
+  margin: 0 0 1.25rem;
+}
+
+dl div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid #e7eef5;
+}
+
+dt {
+  color: #5c7388;
+  font-size: 0.85rem;
+}
+
+dd {
+  margin: 0;
+}
+
+pre.fhir {
+  margin: 0 0 1.25rem;
+  padding: 1rem;
+  overflow: auto;
+  max-height: 28rem;
+  background: #f4f7fb;
+  border-radius: 0.75rem;
+  font-family: "SFMono-Regular", ui-monospace, monospace;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  white-space: pre;
+}
