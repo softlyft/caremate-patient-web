@@ -175,16 +175,11 @@ async function exchangeCode(pending: PendingAuth, code: string): Promise<Patient
 }
 
 export async function readOwnPatient(session: PatientSession): Promise<FhirPatient> {
-  const headers = {
-    Authorization: `Bearer ${session.accessToken}`,
-    Accept: 'application/fhir+json',
-  }
   if (session.patientId) {
-    const patient = await readPatient(session, `Patient/${session.patientId}`, headers)
-    return patient
+    return readPatient(session, `Patient/${session.patientId}`)
   }
 
-  const bundle = await readJson<PatientBundle>(session, 'Patient?_count=1', headers)
+  const bundle = await fhirRead<PatientBundle>(session, 'Patient?_count=1')
   const patient = bundle.entry?.find((entry) => entry.resource?.resourceType === 'Patient')?.resource
   if (!patient?.id) {
     throw new Error('The sign-in did not include a patient chart.')
@@ -228,12 +223,8 @@ function rememberPatient(session: PatientSession, patientId: string): void {
   sessionStorage.setItem(SESSION_KEY, JSON.stringify(session))
 }
 
-async function readPatient(
-  session: PatientSession,
-  path: string,
-  headers: Record<string, string>,
-): Promise<FhirPatient> {
-  const patient = await readJson<FhirPatient>(session, path, headers)
+async function readPatient(session: PatientSession, path: string): Promise<FhirPatient> {
+  const patient = await fhirRead<FhirPatient>(session, path)
   if (patient.resourceType !== 'Patient') {
     throw new Error('The chart could not be opened.')
   }
@@ -243,8 +234,13 @@ async function readPatient(
   return patient
 }
 
-async function readJson<T>(session: PatientSession, path: string, headers: Record<string, string>): Promise<T> {
-  const response = await fetch(`${session.fhirBase.replace(/\/$/, '')}/${path}`, { headers })
+export async function fhirRead<T>(session: PatientSession, path: string): Promise<T> {
+  const response = await fetch(`${session.fhirBase.replace(/\/$/, '')}/${path}`, {
+    headers: {
+      Authorization: `Bearer ${session.accessToken}`,
+      Accept: 'application/fhir+json',
+    },
+  })
   if (response.status === 401) {
     clearSession()
     throw new Error('The sign-in expired.')
