@@ -12,3 +12,7 @@ npm run dev
 ```
 
 Sign in asks Medplum for `launch/patient`, `openid`, `fhirUser`, and `patient/*.rs`, using PKCE. The Apps tab on a chart opens `/launch` with the hospital launch context instead.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
